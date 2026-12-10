@@ -87,6 +87,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            cursor: pointer;
         }
 
         .brand-logo {
@@ -120,7 +121,7 @@
         .brand-sub {
             font-size: 11px;
             color: var(--text-secondary);
-            max-width: 120px;
+            max-width: 130px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -190,7 +191,7 @@
 
         /* Live Drop Ticker */
         .live-ticker-wrap {
-            margin-bottom: 14px;
+            margin-bottom: 16px;
             background: var(--bg-secondary);
             border: 1px solid var(--border-color);
             border-radius: 14px;
@@ -253,64 +254,6 @@
             font-size: 11px;
             white-space: nowrap;
             flex-shrink: 0;
-        }
-
-        /* Promo Banner */
-        .promo-banner {
-            position: relative;
-            overflow: hidden;
-            border-radius: 18px;
-            padding: 16px;
-            margin-bottom: 18px;
-            background: linear-gradient(135deg, #4c0519 0%, #881337 55%, #18181f 100%);
-            border: 1px solid rgba(244, 63, 94, 0.35);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            box-shadow: 0 10px 28px rgba(136, 19, 55, 0.25);
-        }
-
-        .promo-banner-text h2 {
-            font-size: 16px;
-            font-weight: 800;
-            margin-bottom: 4px;
-            letter-spacing: -0.3px;
-        }
-
-        .promo-banner-text p {
-            font-size: 12px;
-            color: rgba(255, 255, 255, 0.8);
-            line-height: 1.35;
-        }
-
-        .promo-code-tag {
-            display: inline-block;
-            background: rgba(0, 0, 0, 0.45);
-            border: 1px dashed var(--star-gold);
-            color: var(--star-gold);
-            font-weight: 800;
-            padding: 1px 6px;
-            border-radius: 6px;
-            font-size: 12px;
-        }
-
-        .promo-banner-btn {
-            background: #ffffff;
-            color: #09090b;
-            border: none;
-            border-radius: 12px;
-            padding: 10px 14px;
-            font-size: 12px;
-            font-weight: 700;
-            white-space: nowrap;
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: transform 0.15s ease;
-        }
-
-        .promo-banner-btn:active {
-            transform: scale(0.95);
         }
 
         /* Section Header & Filter Chips */
@@ -528,7 +471,7 @@
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.82);
+            background: rgba(0, 0, 0, 0.84);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             z-index: 500;
@@ -554,7 +497,7 @@
             background: var(--bg-secondary);
             border-top: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 26px 26px 0 0;
-            padding: 14px 16px calc(22px + var(--safe-bottom));
+            padding: 14px 16px calc(24px + var(--safe-bottom));
             overflow-y: auto;
             animation: slideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -596,6 +539,7 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
+            flex-shrink: 0;
         }
 
         /* Roulette Track */
@@ -746,6 +690,7 @@
             border-radius: 999px;
             transition: background 0.2s ease;
             cursor: pointer;
+            flex-shrink: 0;
         }
 
         .switch.on {
@@ -1353,6 +1298,193 @@
             border-bottom: none;
         }
 
+        /* Admin Panel Styles */
+        .admin-nav-tabs {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            margin-bottom: 14px;
+            padding-bottom: 2px;
+            scrollbar-width: none;
+        }
+
+        .admin-nav-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .admin-tab-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 8px 13px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .admin-tab-btn.active {
+            background: linear-gradient(135deg, var(--accent-crimson), var(--accent-burgundy));
+            border-color: transparent;
+            color: #ffffff;
+        }
+
+        .admin-pill-count {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 999px;
+        }
+
+        .admin-section {
+            display: none;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        .admin-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .admin-card-title {
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .admin-field-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .admin-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .admin-field.full {
+            grid-column: span 2;
+        }
+
+        .admin-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .admin-input, .admin-select {
+            width: 100%;
+            background: var(--bg-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 10px;
+            padding: 9px 11px;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .admin-input:focus, .admin-select:focus {
+            border-color: var(--accent-crimson);
+        }
+
+        .admin-item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+        }
+
+        .admin-mini-btn {
+            padding: 6px 10px;
+            border-radius: 9px;
+            border: none;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-green {
+            background: rgba(16, 185, 129, 0.18);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+
+        .btn-red {
+            background: rgba(244, 63, 94, 0.18);
+            color: #f43f5e;
+            border: 1px solid rgba(244, 63, 94, 0.35);
+        }
+
+        .btn-gold {
+            background: rgba(251, 191, 36, 0.18);
+            color: var(--star-gold);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+        }
+
+        .req-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .req-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .req-status {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+
+        .req-status.pending {
+            background: rgba(251, 191, 36, 0.18);
+            color: var(--star-gold);
+        }
+
+        .req-status.approved {
+            background: rgba(16, 185, 129, 0.18);
+            color: #10b981;
+        }
+
+        .req-status.rejected {
+            background: rgba(244, 63, 94, 0.18);
+            color: #f43f5e;
+        }
+
         /* Toast Notification */
         .toast {
             position: fixed;
@@ -1366,7 +1498,7 @@
             border-radius: 14px;
             font-size: 13px;
             font-weight: 700;
-            z-index: 2000;
+            z-index: 2500;
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.2s ease, transform 0.2s ease;
@@ -1390,7 +1522,7 @@
 
 <!-- Top Sticky Header -->
 <header class="app-header">
-    <div class="brand-pill">
+    <div class="brand-pill" onclick="handleLogoTap()">
         <div class="brand-logo">K.</div>
         <div class="brand-info">
             <div class="brand-title">K. GIFTS</div>
@@ -1419,15 +1551,6 @@
                 <span>LIVE</span>
             </div>
             <div class="live-track" id="live-track"></div>
-        </div>
-
-        <!-- Promo Highlight Banner -->
-        <div class="promo-banner">
-            <div class="promo-banner-text">
-                <h2>Бонус +10 000 ⭐️</h2>
-                <p>Введи промокод <span class="promo-code-tag">808</span> и открывай любые VIP-кейсы без ограничений</p>
-            </div>
-            <button class="promo-banner-btn" onclick="openPromoModal()">Ввести код</button>
         </div>
 
         <div class="section-head">
@@ -1513,7 +1636,7 @@
             <div class="profile-avatar" id="profile-avatar">K</div>
             <div class="profile-meta">
                 <h3 id="profile-name">karacikov</h3>
-                <p id="profile-handle">@karacikovgiftbot • VIP Игрок</p>
+                <p id="profile-handle">@karacikovgiftbot • Баланс звёзд</p>
             </div>
         </div>
 
@@ -1538,9 +1661,9 @@
 
         <div class="promo-box">
             <h4>Активация промокода</h4>
-            <p>Введите секретный промокод <b style="color:var(--star-gold);">808</b>, чтобы мгновенно получить 10 000 ⭐️ на баланс.</p>
+            <p>Введите промокод, если он у вас есть, чтобы получить бонусные звёзды на баланс.</p>
             <div class="promo-input-row">
-                <input type="text" id="profile-promo-input" class="promo-input" placeholder="Например: 808" maxlength="20">
+                <input type="text" id="profile-promo-input" class="promo-input" placeholder="Введите код" maxlength="20">
                 <button class="promo-submit" onclick="redeemPromo('profile-promo-input')">Активировать</button>
             </div>
         </div>
@@ -1554,8 +1677,15 @@
                 <span>Виброотклик Telegram</span>
                 <div class="switch on" id="toggle-haptic" onclick="toggleSetting('haptic')"></div>
             </div>
+            <div class="settings-row" style="cursor:pointer;" onclick="openAdminAccess()">
+                <span style="display:flex;align-items:center;gap:8px;">
+                    <span>🔐 Панель управления</span>
+                    <span id="profile-pending-badge" style="display:none;background:var(--accent-crimson);color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;">0</span>
+                </span>
+                <span style="color:var(--text-secondary);">→</span>
+            </div>
             <div class="settings-row" style="cursor:pointer;color:var(--accent-crimson);" onclick="resetGameProgress()">
-                <span>Сбросить прогресс и промокоды</span>
+                <span>Сбросить игровой прогресс</span>
                 <span>↻</span>
             </div>
         </div>
@@ -1646,22 +1776,212 @@
     <div class="modal-sheet">
         <div class="sheet-handle"></div>
         <div class="sheet-header">
-            <div class="sheet-title">Пополнение и промокод</div>
+            <div class="sheet-title">Пополнение баланса</div>
             <button class="close-btn" onclick="closePromoModal()">✕</button>
         </div>
 
         <div class="promo-box" style="margin-bottom:12px;">
-            <h4>Введи промокод <span style="color:var(--star-gold);">808</span></h4>
-            <p>Мгновенно начисляет <b>10 000 ⭐️</b> на твой игровой счёт для открытия любых кейсов.</p>
+            <h4>Промокод на звёзды</h4>
+            <p>Введите действующий промокод для моментального зачисления звёзд.</p>
             <div class="promo-input-row">
-                <input type="text" id="modal-promo-input" class="promo-input" placeholder="808" maxlength="20">
+                <input type="text" id="modal-promo-input" class="promo-input" placeholder="Введите код" maxlength="20">
                 <button class="promo-submit" onclick="redeemPromo('modal-promo-input')">Получить</button>
             </div>
         </div>
 
-        <button class="secondary-btn" onclick="claimFreeBonus()">
-            🎁 Бесплатный ежедневный бонус (+150 ⭐️)
+        <button class="secondary-btn" id="free-bonus-btn" onclick="claimFreeBonus()">
+            🎁 Бесплатный бонус (+150 ⭐️)
         </button>
+    </div>
+</div>
+
+<!-- Admin Password Modal -->
+<div class="modal-overlay" id="admin-auth-modal" onclick="closeAdminAuthOnBg(event)">
+    <div class="modal-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+            <div class="sheet-title">🔐 Доступ в админ-раздел</div>
+            <button class="close-btn" onclick="closeAdminAuth()">✕</button>
+        </div>
+
+        <div class="promo-box" style="margin-bottom:0;">
+            <h4>Введите пароль администратора</h4>
+            <p>Для управления кейсами, шансами выпадения, подарками и заявками на выдачу.</p>
+            <div class="promo-input-row">
+                <input type="password" inputmode="numeric" id="admin-pass-input" class="promo-input" placeholder="••••" maxlength="20" onkeydown="if(event.key==='Enter')verifyAdminPassword()">
+                <button class="promo-submit" onclick="verifyAdminPassword()">Войти</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Full Admin Panel Modal -->
+<div class="modal-overlay" id="admin-panel-modal">
+    <div class="modal-sheet" style="max-height:95dvh;">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+            <div>
+                <div class="sheet-title">⚙️ Админ-панель</div>
+                <div style="font-size:11px;color:var(--text-secondary);">Полное управление приложением</div>
+            </div>
+            <button class="close-btn" onclick="closeAdminPanel()">✕</button>
+        </div>
+
+        <div class="admin-nav-tabs">
+            <button class="admin-tab-btn active" data-atab="requests" onclick="switchAdminTab('requests')">
+                <span>📦 Заявки</span>
+                <span class="admin-pill-count" id="admin-req-count">0</span>
+            </button>
+            <button class="admin-tab-btn" data-atab="cases" onclick="switchAdminTab('cases')">
+                <span>🎰 Кейсы и шансы</span>
+            </button>
+            <button class="admin-tab-btn" data-atab="gifts" onclick="switchAdminTab('gifts')">
+                <span>🎁 Подарки</span>
+            </button>
+            <button class="admin-tab-btn" data-atab="economy" onclick="switchAdminTab('economy')">
+                <span>⭐️ Баланс и коды</span>
+            </button>
+        </div>
+
+        <!-- ADMIN SUB-TAB 1: WITHDRAWAL REQUESTS -->
+        <div class="admin-section active" id="admin-sec-requests">
+            <div class="admin-card">
+                <div class="admin-card-title">
+                    <span>Заявки на выдачу подарков</span>
+                    <button class="admin-mini-btn btn-red" onclick="clearCompletedRequests()">Очистить закрытые</button>
+                </div>
+                <div id="admin-requests-list"></div>
+            </div>
+        </div>
+
+        <!-- ADMIN SUB-TAB 2: CASES & CHANCES -->
+        <div class="admin-section" id="admin-sec-cases">
+            <div class="admin-card">
+                <div class="admin-card-title">
+                    <span>Выбор кейса</span>
+                    <button class="admin-mini-btn btn-green" onclick="adminCreateNewCase()">+ Новый кейс</button>
+                </div>
+                <select id="admin-case-select" class="admin-select" onchange="renderAdminCaseEditor()"></select>
+            </div>
+
+            <div id="admin-case-editor"></div>
+        </div>
+
+        <!-- ADMIN SUB-TAB 3: GIFTS CATALOG -->
+        <div class="admin-section" id="admin-sec-gifts">
+            <div class="admin-card">
+                <div class="admin-card-title">
+                    <span>Добавить новый подарок</span>
+                </div>
+                <div class="admin-field-grid">
+                    <div class="admin-field">
+                        <label class="admin-label">Эмодзи</label>
+                        <input type="text" id="new-gift-emoji" class="admin-input" placeholder="🦄" maxlength="4">
+                    </div>
+                    <div class="admin-field">
+                        <label class="admin-label">Цена в звёздах ⭐️</label>
+                        <input type="number" id="new-gift-price" class="admin-input" placeholder="500" min="1">
+                    </div>
+                    <div class="admin-field">
+                        <label class="admin-label">Название</label>
+                        <input type="text" id="new-gift-name" class="admin-input" placeholder="Единорог NFT">
+                    </div>
+                    <div class="admin-field">
+                        <label class="admin-label">Редкость</label>
+                        <select id="new-gift-rarity" class="admin-select">
+                            <option value="common">Обычный</option>
+                            <option value="rare">Редкий</option>
+                            <option value="epic">Эпический</option>
+                            <option value="legendary">Легендарный</option>
+                            <option value="mythic">Мифический NFT</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="primary-btn" style="padding:11px;font-size:13px;" onclick="adminAddGift()">
+                    + Добавить подарок в базу
+                </button>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-title">
+                    <span>Все подарки (<span id="admin-gifts-total">0</span>)</span>
+                </div>
+                <div id="admin-gifts-list"></div>
+            </div>
+        </div>
+
+        <!-- ADMIN SUB-TAB 4: ECONOMY, PROMOS & SYSTEM -->
+        <div class="admin-section" id="admin-sec-economy">
+            <div class="admin-card">
+                <div class="admin-card-title">
+                    <span>Управление текущим балансом</span>
+                    <span style="color:var(--star-gold);" id="admin-cur-bal">0 ⭐️</span>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;">
+                    <button class="admin-mini-btn btn-gold" onclick="adminAdjustBalance(1000)">+1 000 ⭐️</button>
+                    <button class="admin-mini-btn btn-gold" onclick="adminAdjustBalance(10000)">+10 000 ⭐️</button>
+                    <button class="admin-mini-btn btn-gold" onclick="adminAdjustBalance(100000)">+100 000 ⭐️</button>
+                </div>
+                <div class="promo-input-row">
+                    <input type="number" id="admin-set-bal-input" class="admin-input" placeholder="Точный баланс ⭐️">
+                    <button class="admin-mini-btn btn-green" onclick="adminSetExactBalance()">Установить</button>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-title">
+                    <span>Промокоды (808 — безлимитный)</span>
+                </div>
+                <div id="admin-promos-list" style="margin-bottom:10px;"></div>
+                <div class="admin-field-grid">
+                    <div class="admin-field">
+                        <label class="admin-label">Новый код</label>
+                        <input type="text" id="new-promo-code" class="admin-input" placeholder="BONUS500">
+                    </div>
+                    <div class="admin-field">
+                        <label class="admin-label">Награда ⭐️</label>
+                        <input type="number" id="new-promo-stars" class="admin-input" placeholder="5000">
+                    </div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                    <span style="font-size:12px;color:var(--text-secondary);">Многоразовый (без лимита)</span>
+                    <div class="switch on" id="new-promo-unlimited" onclick="this.classList.toggle('on')"></div>
+                </div>
+                <button class="secondary-btn" style="padding:10px;font-size:13px;" onclick="adminAddPromo()">
+                    + Добавить промокод
+                </button>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-title">
+                    <span>Параметры экономики и безопасности</span>
+                </div>
+                <div class="admin-field-grid">
+                    <div class="admin-field">
+                        <label class="admin-label">Стартовый баланс ⭐️</label>
+                        <input type="number" id="cfg-start-bal" class="admin-input">
+                    </div>
+                    <div class="admin-field">
+                        <label class="admin-label">Бесплатный бонус ⭐️</label>
+                        <input type="number" id="cfg-free-bonus" class="admin-input">
+                    </div>
+                    <div class="admin-field">
+                        <label class="admin-label">Множитель апгрейда (%)</label>
+                        <input type="number" id="cfg-upg-mult" class="admin-input" min="10" max="150">
+                    </div>
+                    <div class="admin-field">
+                        <label class="admin-label">Пароль админки</label>
+                        <input type="text" id="cfg-admin-pass" class="admin-input">
+                    </div>
+                </div>
+                <button class="primary-btn" style="padding:11px;font-size:13px;margin-bottom:8px;" onclick="adminSaveSystemSettings()">
+                    Сохранить настройки
+                </button>
+                <button class="secondary-btn" style="padding:10px;font-size:12px;color:var(--accent-crimson);" onclick="adminFactoryReset()">
+                    Сбросить все настройки до заводских
+                </button>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -1701,8 +2021,8 @@
         mythic: { label: 'Мифический NFT', color: '#f43f5e', bg: 'rgba(244, 63, 94, 0.25)' }
     };
 
-    // Telegram Gifts Catalog
-    const GIFTS = {
+    // Default Gifts Catalog
+    const DEFAULT_GIFTS = {
         heart:      { id: 'heart',      name: 'Сердечко',         emoji: '💝', price: 15,    rarity: 'common' },
         bear:       { id: 'bear',       name: 'Плюшевый мишка',   emoji: '🧸', price: 15,    rarity: 'common' },
         rose:       { id: 'rose',       name: 'Алая роза',        emoji: '🌹', price: 25,    rarity: 'common' },
@@ -1736,14 +2056,15 @@
         blackgem:   { id: 'blackgem',   name: 'Бриллиант K.',     emoji: '🖤', price: 50000, rarity: 'mythic' }
     };
 
-    // Cases Definition (weights sum to 100 for clear percentages)
-    const CASES = [
+    // Default Cases
+    const DEFAULT_CASES = [
         {
             id: 'starter',
             name: 'Новичок',
             desc: 'Базовые подарки для быстрого старта',
             price: 25,
             category: 'starter',
+            vip: false,
             badge: 'ХИТ',
             badgeColor: '#10b981',
             emoji: '🎁',
@@ -1764,6 +2085,7 @@
             desc: 'Букеты, кольца и редкие знаки внимания',
             price: 75,
             category: 'starter',
+            vip: false,
             badge: 'ТОП',
             badgeColor: '#f59e0b',
             emoji: '💝',
@@ -1784,6 +2106,7 @@
             desc: 'Магия, хронографы и редкие артефакты',
             price: 250,
             category: 'vip',
+            vip: false,
             badge: 'NEW',
             badgeColor: '#a855f7',
             emoji: '🔮',
@@ -1864,17 +2187,22 @@
         }
     ];
 
-    // Promo Codes Dictionary
-    const PROMO_CODES = {
-        '808': { stars: 10000, title: 'Секретный код 808' },
-        'KARACIKOV': { stars: 2500, title: 'Бонус команды K.' },
-        'GIFT': { stars: 1000, title: 'Подарочный стартер' }
+    const DEFAULT_PROMOS = {
+        '808': { stars: 10000, unlimited: true }
     };
 
-    // State Management
+    const DEFAULT_CONFIG = {
+        adminPassword: '888',
+        startingBalance: 500,
+        freeBonusAmount: 150,
+        upgradeMultiplier: 90,
+        upgradeMaxChance: 80
+    };
+
     const DEFAULT_STATE = {
         balance: 500,
         inventory: [],
+        withdrawRequests: [],
         usedPromos: [],
         lastFreeBonus: 0,
         stats: {
@@ -1891,6 +2219,13 @@
         }
     };
 
+    // Load Dynamic Config (Gifts, Cases, Promos, System Settings)
+    let appConfig = loadAppConfig();
+    let GIFTS = appConfig.gifts;
+    let CASES = appConfig.cases;
+    let PROMO_CODES = appConfig.promos;
+    let SYS_CFG = appConfig.system;
+
     let state = loadState();
     let currentFilter = 'all';
     let activeCase = null;
@@ -1903,29 +2238,70 @@
     let isUpgrading = false;
     let currentWheelRotation = 0;
 
+    // Admin Session State
+    let isAdminUnlocked = false;
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+
+    function loadAppConfig() {
+        try {
+            const raw = localStorage.getItem('karacikov_gifts_config_v2');
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                return {
+                    gifts: parsed.gifts && Object.keys(parsed.gifts).length ? parsed.gifts : JSON.parse(JSON.stringify(DEFAULT_GIFTS)),
+                    cases: Array.isArray(parsed.cases) && parsed.cases.length ? parsed.cases : JSON.parse(JSON.stringify(DEFAULT_CASES)),
+                    promos: parsed.promos ? { ...DEFAULT_PROMOS, ...parsed.promos } : JSON.parse(JSON.stringify(DEFAULT_PROMOS)),
+                    system: { ...DEFAULT_CONFIG, ...(parsed.system || {}) }
+                };
+            }
+        } catch (e) {}
+        return {
+            gifts: JSON.parse(JSON.stringify(DEFAULT_GIFTS)),
+            cases: JSON.parse(JSON.stringify(DEFAULT_CASES)),
+            promos: JSON.parse(JSON.stringify(DEFAULT_PROMOS)),
+            system: JSON.parse(JSON.stringify(DEFAULT_CONFIG))
+        };
+    }
+
+    function saveAppConfig() {
+        appConfig = {
+            gifts: GIFTS,
+            cases: CASES,
+            promos: PROMO_CODES,
+            system: SYS_CFG
+        };
+        try {
+            localStorage.setItem('karacikov_gifts_config_v2', JSON.stringify(appConfig));
+        } catch (e) {}
+    }
+
     function loadState() {
         try {
-            const raw = localStorage.getItem('karacikov_gifts_state_v1');
+            const raw = localStorage.getItem('karacikov_gifts_state_v2');
             if (raw) {
                 const parsed = JSON.parse(raw);
                 return {
                     ...DEFAULT_STATE,
                     ...parsed,
+                    withdrawRequests: Array.isArray(parsed.withdrawRequests) ? parsed.withdrawRequests : [],
                     stats: { ...DEFAULT_STATE.stats, ...(parsed.stats || {}) },
                     settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) }
                 };
             }
         } catch (e) {}
-        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const fresh = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        fresh.balance = SYS_CFG.startingBalance;
+        return fresh;
     }
 
     function saveState() {
         try {
-            localStorage.setItem('karacikov_gifts_state_v1', JSON.stringify(state));
+            localStorage.setItem('karacikov_gifts_state_v2', JSON.stringify(state));
         } catch (e) {}
     }
 
-    // Web Audio Synthesizer (Zero external audio files needed)
+    // Web Audio Synthesizer
     let audioCtx = null;
     function playTickSound(freq = 680, duration = 0.025, vol = 0.08) {
         if (!state.settings.sound) return;
@@ -1977,33 +2353,37 @@
         toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
-    // Format Number
     function fmt(num) {
         return Number(num).toLocaleString('ru-RU');
     }
 
-    // Init User Profile from Telegram
-    function initUserProfile() {
+    function getUserMeta() {
         let displayName = 'karacikov';
         let handle = '@karacikovgiftbot';
+        let userId = 'local';
         let initial = 'K';
 
         if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
             const u = tg.initDataUnsafe.user;
             displayName = [u.first_name, u.last_name].filter(Boolean).join(' ') || 'Игрок';
             handle = u.username ? `@${u.username}` : `ID: ${u.id}`;
+            userId = String(u.id);
             initial = (u.first_name || 'K').charAt(0).toUpperCase();
         }
-
-        document.getElementById('header-username').textContent = displayName;
-        document.getElementById('profile-name').textContent = displayName;
-        document.getElementById('profile-handle').textContent = `${handle} • Баланс звёзд`;
-        document.getElementById('profile-avatar').textContent = initial;
+        return { displayName, handle, userId, initial };
     }
 
-    // Update UI Balance & Badges
+    function initUserProfile() {
+        const meta = getUserMeta();
+        document.getElementById('header-username').textContent = meta.displayName;
+        document.getElementById('profile-name').textContent = meta.displayName;
+        document.getElementById('profile-handle').textContent = `${meta.handle} • Баланс звёзд`;
+        document.getElementById('profile-avatar').textContent = meta.initial;
+    }
+
     function updateAllUI() {
         document.getElementById('balance-display').textContent = fmt(state.balance);
+        document.getElementById('free-bonus-btn').textContent = `🎁 Бесплатный бонус (+${fmt(SYS_CFG.freeBonusAmount)} ⭐️)`;
 
         const badge = document.getElementById('nav-inv-badge');
         if (state.inventory.length > 0) {
@@ -2012,6 +2392,18 @@
         } else {
             badge.style.display = 'none';
         }
+
+        // Pending withdrawal requests count
+        const pendingCount = state.withdrawRequests.filter(r => r.status === 'pending').length;
+        const profPending = document.getElementById('profile-pending-badge');
+        const adminReqCount = document.getElementById('admin-req-count');
+        if (pendingCount > 0) {
+            profPending.style.display = 'inline-block';
+            profPending.textContent = pendingCount;
+        } else {
+            profPending.style.display = 'none';
+        }
+        if (adminReqCount) adminReqCount.textContent = pendingCount;
 
         // Settings switches
         document.getElementById('toggle-sound').classList.toggle('on', state.settings.sound);
@@ -2026,33 +2418,42 @@
         document.getElementById('stat-earned').textContent = `${fmt(state.stats.totalEarned)} ⭐️`;
         document.getElementById('stat-upgrades').textContent = fmt(state.stats.upgrades);
 
+        renderCases();
         renderInventory();
         renderUpgradeSection();
     }
 
-    // Live Drops Feed (Simulated + User's real drops)
+    // Live Drops Feed
     const BOT_NAMES = ['Alex', 'Dima_01', 'Masha', 'Timur', 'Kira', 'Vlad', 'Nikita', 'Sasha', 'Max', 'Artur'];
     function initLiveFeed() {
         const track = document.getElementById('live-track');
-        const pool = Object.values(GIFTS).filter(g => g.price >= 100);
+        const getPool = () => {
+            const arr = Object.values(GIFTS).filter(g => g.price >= 100);
+            return arr.length ? arr : Object.values(GIFTS);
+        };
         track.innerHTML = '';
 
+        const pool = getPool();
         for (let i = 0; i < 8; i++) {
+            if (!pool.length) break;
             const g = pool[Math.floor(Math.random() * pool.length)];
             const name = BOT_NAMES[Math.floor(Math.random() * BOT_NAMES.length)];
             addLiveDropChip(name, g, false);
         }
 
         setInterval(() => {
-            const g = pool[Math.floor(Math.random() * pool.length)];
+            const curPool = getPool();
+            if (!curPool.length) return;
+            const g = curPool[Math.floor(Math.random() * curPool.length)];
             const name = BOT_NAMES[Math.floor(Math.random() * BOT_NAMES.length)];
             addLiveDropChip(name, g, true);
         }, 4200);
     }
 
     function addLiveDropChip(userName, gift, prepend = true) {
+        if (!gift) return;
         const track = document.getElementById('live-track');
-        const rarity = RARITIES[gift.rarity];
+        const rarity = RARITIES[gift.rarity] || RARITIES.common;
         const chip = document.createElement('div');
         chip.className = 'live-chip';
         chip.style.borderColor = `${rarity.color}55`;
@@ -2101,7 +2502,6 @@
         });
     }
 
-    // Filter Buttons Setup
     document.getElementById('case-filters').addEventListener('click', (e) => {
         const btn = e.target.closest('.filter-chip');
         if (!btn) return;
@@ -2112,7 +2512,6 @@
         renderCases();
     });
 
-    // Tab Navigation
     function switchTab(tabName) {
         if (isSpinning || isUpgrading) return;
         triggerHaptic('light');
@@ -2128,42 +2527,53 @@
     }
 
     // Weighted Random Picker
+    function getValidCaseItems(caseObj) {
+        return (caseObj.items || []).filter(it => GIFTS[it.giftId] && Number(it.weight) > 0);
+    }
+
     function pickWeightedGift(caseObj) {
-        const totalWeight = caseObj.items.reduce((acc, it) => acc + it.weight, 0);
+        const valid = getValidCaseItems(caseObj);
+        if (!valid.length) return Object.values(GIFTS)[0];
+        const totalWeight = valid.reduce((acc, it) => acc + Number(it.weight), 0);
         let rnd = Math.random() * totalWeight;
-        for (const it of caseObj.items) {
-            if (rnd < it.weight) return GIFTS[it.giftId];
-            rnd -= it.weight;
+        for (const it of valid) {
+            if (rnd < Number(it.weight)) return GIFTS[it.giftId];
+            rnd -= Number(it.weight);
         }
-        return GIFTS[caseObj.items[0].giftId];
+        return GIFTS[valid[0].giftId];
     }
 
     // Case Opener Modal
     function openCaseModal(caseId) {
         activeCase = CASES.find(c => c.id === caseId);
         if (!activeCase) return;
+        const validItems = getValidCaseItems(activeCase);
+        if (!validItems.length) {
+            showToast('В этом кейсе пока нет подарков');
+            return;
+        }
         triggerHaptic('light');
 
         document.getElementById('modal-case-title').textContent = `Кейс «${activeCase.name}»`;
         document.getElementById('modal-case-sub').textContent = activeCase.desc;
         updateSpinButton();
 
-        // Populate preview strip
         buildRouletteStrip(null);
 
-        // Populate contents grid
         const contentsEl = document.getElementById('modal-case-contents');
         contentsEl.innerHTML = '';
-        const sortedItems = [...activeCase.items].sort((a, b) => GIFTS[b.giftId].price - GIFTS[a.giftId].price);
+        const totalWeight = validItems.reduce((acc, it) => acc + Number(it.weight), 0);
+        const sortedItems = [...validItems].sort((a, b) => GIFTS[b.giftId].price - GIFTS[a.giftId].price);
 
         sortedItems.forEach(item => {
             const g = GIFTS[item.giftId];
-            const r = RARITIES[g.rarity];
+            const r = RARITIES[g.rarity] || RARITIES.common;
+            const realPct = totalWeight > 0 ? Math.round((Number(item.weight) / totalWeight) * 1000) / 10 : 0;
             const el = document.createElement('div');
             el.className = 'mini-gift-card';
             el.style.borderBottom = `2px solid ${r.color}`;
             el.innerHTML = `
-                <span class="mini-gift-chance">${item.weight}%</span>
+                <span class="mini-gift-chance">${realPct}%</span>
                 <div class="mini-gift-emoji">${g.emoji}</div>
                 <div class="mini-gift-name">${g.name}</div>
                 <div class="mini-gift-price">⭐️ ${fmt(g.price)}</div>
@@ -2203,10 +2613,10 @@
         triggerHaptic('light');
     }
 
-    // Build Roulette Strip (Index 38 is always the winning slot)
+    // Roulette Strip
     const WIN_INDEX = 38;
     const TOTAL_SLOTS = 46;
-    const ITEM_FULL_WIDTH = 122; // 112px width + 10px gap
+    const ITEM_FULL_WIDTH = 122;
 
     function buildRouletteStrip(winnerGift) {
         const strip = document.getElementById('roulette-strip');
@@ -2216,7 +2626,7 @@
 
         for (let i = 0; i < TOTAL_SLOTS; i++) {
             const g = (i === WIN_INDEX && winnerGift) ? winnerGift : pickWeightedGift(activeCase);
-            const r = RARITIES[g.rarity];
+            const r = RARITIES[g.rarity] || RARITIES.common;
             const card = document.createElement('div');
             card.className = 'roulette-item';
             card.style.borderBottomColor = r.color;
@@ -2235,13 +2645,12 @@
 
         if (state.balance < activeCase.price) {
             triggerHaptic('error');
-            showToast('Недостаточно звёзд! Введи промокод 808 на +10 000 ⭐️');
+            showToast('Недостаточно звёзд на балансе!');
             closeCaseModal();
             openPromoModal();
             return;
         }
 
-        // Deduct stars
         state.balance -= activeCase.price;
         state.stats.opened += 1;
         saveState();
@@ -2259,12 +2668,10 @@
         buildRouletteStrip(winner);
 
         const strip = document.getElementById('roulette-strip');
-        // Random offset inside the winning card (-34px to +34px) for natural feel
         const randomJitter = Math.floor(Math.random() * 68) - 34;
         const targetOffset = (WIN_INDEX * ITEM_FULL_WIDTH) + (112 / 2) + randomJitter;
         const duration = state.settings.fastSpin ? 1400 : 4400;
 
-        // Tick sound & haptic tracker via requestAnimationFrame
         let lastTickIndex = -1;
         const startTime = performance.now();
 
@@ -2295,7 +2702,6 @@
             closeBtn.style.opacity = '1';
             updateSpinButton();
 
-            // Update stats
             state.stats.totalEarned += winner.price;
             if (winner.price > state.stats.bestPrice) {
                 state.stats.bestPrice = winner.price;
@@ -2304,13 +2710,13 @@
             saveState();
             updateAllUI();
 
-            addLiveDropChip(document.getElementById('header-username').textContent, winner, true);
+            addLiveDropChip(getUserMeta().displayName, winner, true);
             showWinReveal(winner);
         }, duration + 180);
     }
 
     function showWinReveal(gift) {
-        const r = RARITIES[gift.rarity];
+        const r = RARITIES[gift.rarity] || RARITIES.common;
         const badge = document.getElementById('win-rarity-badge');
         badge.textContent = r.label;
         badge.style.background = r.bg;
@@ -2367,6 +2773,9 @@
         const totalEl = document.getElementById('inv-total-value');
         const sellAllBtn = document.getElementById('sell-all-btn');
 
+        // Clean orphaned items if gift was deleted in admin
+        state.inventory = state.inventory.filter(item => Boolean(GIFTS[item.giftId]));
+
         countEl.textContent = state.inventory.length;
         const totalVal = state.inventory.reduce((sum, item) => sum + (GIFTS[item.giftId]?.price || 0), 0);
         totalEl.textContent = fmt(totalVal);
@@ -2392,7 +2801,7 @@
         state.inventory.forEach(item => {
             const g = GIFTS[item.giftId];
             if (!g) return;
-            const r = RARITIES[g.rarity];
+            const r = RARITIES[g.rarity] || RARITIES.common;
 
             const card = document.createElement('div');
             card.className = 'inv-card';
@@ -2445,11 +2854,26 @@
         const g = GIFTS[state.inventory[idx].giftId];
         state.inventory.splice(idx, 1);
         if (selectedSourceUid === uid) selectedSourceUid = null;
+
+        const meta = getUserMeta();
+        state.withdrawRequests.unshift({
+            id: 'REQ-' + Math.floor(1000 + Math.random() * 9000),
+            userName: meta.displayName,
+            userHandle: meta.handle,
+            userId: meta.userId,
+            giftId: g.id,
+            giftName: g.name,
+            giftEmoji: g.emoji,
+            giftPrice: g.price,
+            status: 'pending',
+            createdAt: new Date().toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+        });
+
         saveState();
         updateAllUI();
         triggerHaptic('success');
         launchConfetti();
-        showToast(`🎁 Заявка на вывод «${g.name}» в Telegram оформлена!`);
+        showToast(`🎁 Заявка на вывод «${g.name}» создана!`);
     }
 
     // Upgrade Logic
@@ -2457,7 +2881,6 @@
         const invList = document.getElementById('upgrade-inv-list');
         const targetList = document.getElementById('upgrade-target-list');
 
-        // Auto-clear invalid selection
         if (selectedSourceUid && !state.inventory.some(i => i.uid === selectedSourceUid)) {
             selectedSourceUid = null;
         }
@@ -2468,6 +2891,7 @@
         } else {
             state.inventory.forEach(item => {
                 const g = GIFTS[item.giftId];
+                if (!g) return;
                 const chip = document.createElement('div');
                 chip.className = `pick-chip ${selectedSourceUid === item.uid ? 'selected' : ''}`;
                 chip.onclick = () => {
@@ -2485,8 +2909,11 @@
             });
         }
 
-        // Target gifts (all gifts >= 100 stars)
-        const targets = Object.values(GIFTS).filter(g => g.price >= 100);
+        const targets = Object.values(GIFTS).filter(g => g.price >= 100).sort((a, b) => a.price - b.price);
+        if (!GIFTS[selectedTargetId] && targets.length) {
+            selectedTargetId = targets[0].id;
+        }
+
         targetList.innerHTML = '';
         targets.forEach(g => {
             const chip = document.createElement('div');
@@ -2505,7 +2932,6 @@
             targetList.appendChild(chip);
         });
 
-        // Update slots & chance arc
         const sourceSlot = document.getElementById('slot-source');
         const targetSlot = document.getElementById('slot-target');
         const spinBtn = document.getElementById('upgrade-spin-btn');
@@ -2556,9 +2982,10 @@
             return;
         }
 
-        const rawChance = (sourceGift.price / targetGift.price) * 90;
-        const chance = Math.max(5, Math.min(80, Math.round(rawChance * 10) / 10));
-        const circumference = 2 * Math.PI * 76; // ~477.5
+        const rawChance = (sourceGift.price / targetGift.price) * Number(SYS_CFG.upgradeMultiplier || 90);
+        const maxC = Number(SYS_CFG.upgradeMaxChance || 80);
+        const chance = Math.max(5, Math.min(maxC, Math.round(rawChance * 10) / 10));
+        const circumference = 2 * Math.PI * 76;
         const dash = (chance / 100) * circumference;
 
         chanceText.textContent = `${chance}%`;
@@ -2576,19 +3003,18 @@
         const targetGift = GIFTS[selectedTargetId];
         if (!targetGift || targetGift.price <= sourceGift.price) return;
 
-        const rawChance = (sourceGift.price / targetGift.price) * 90;
-        const chance = Math.max(5, Math.min(80, Math.round(rawChance * 10) / 10));
+        const rawChance = (sourceGift.price / targetGift.price) * Number(SYS_CFG.upgradeMultiplier || 90);
+        const maxC = Number(SYS_CFG.upgradeMaxChance || 80);
+        const chance = Math.max(5, Math.min(maxC, Math.round(rawChance * 10) / 10));
 
         isUpgrading = true;
         const spinBtn = document.getElementById('upgrade-spin-btn');
         spinBtn.disabled = true;
         spinBtn.textContent = 'Крутим колесо...';
 
-        // Roll outcome (0 to 100)
         const roll = Math.random() * 100;
         const isWin = roll < chance;
 
-        // Calculate target angle in degrees (win zone is 0 to chance * 3.6 deg)
         const winMaxDeg = chance * 3.6;
         const landingDeg = isWin
             ? (Math.random() * Math.max(4, winMaxDeg - 6)) + 3
@@ -2601,7 +3027,6 @@
         const pointerWrap = document.getElementById('upgrade-pointer-wrap');
         pointerWrap.style.transform = `rotate(${currentWheelRotation}deg)`;
 
-        // Tick audio during wheel spin
         let ticks = 0;
         const tickInterval = setInterval(() => {
             ticks++;
@@ -2614,7 +3039,6 @@
             clearInterval(tickInterval);
             isUpgrading = false;
 
-            // Remove original item
             state.inventory.splice(sourceIdx, 1);
             selectedSourceUid = null;
 
@@ -2645,7 +3069,7 @@
         }, 3350);
     }
 
-    // Promo Code System
+    // Promo Code System (808 is unlimited and never blocked)
     function openPromoModal() {
         triggerHaptic('light');
         document.getElementById('promo-modal').classList.add('active');
@@ -2670,19 +3094,23 @@
 
         const promo = PROMO_CODES[code];
         if (!promo) {
-            showToast('❌ Неверный промокод. Попробуйте 808');
+            showToast('❌ Промокод не найден');
             triggerHaptic('error');
             return;
         }
 
-        if (state.usedPromos.includes(code)) {
+        const isUnlimited = promo.unlimited === true || code === '808';
+        if (!isUnlimited && state.usedPromos.includes(code)) {
             showToast('⚠️ Этот промокод уже был активирован!');
             triggerHaptic('error');
             return;
         }
 
-        state.usedPromos.push(code);
-        state.balance += promo.stars;
+        if (!isUnlimited) {
+            state.usedPromos.push(code);
+        }
+
+        state.balance += Number(promo.stars);
         input.value = '';
         saveState();
         updateAllUI();
@@ -2691,26 +3119,27 @@
         triggerHaptic('success');
         playWinFanfare();
         launchConfetti();
-        showToast(`🎉 Промокод ${code} активирован! +${fmt(promo.stars)} ⭐️`);
+        showToast(`🎉 Промокод активирован! +${fmt(promo.stars)} ⭐️`);
     }
 
     function claimFreeBonus() {
         const now = Date.now();
-        const cooldown = 60 * 60 * 1000; // 1 hour
+        const cooldown = 60 * 60 * 1000;
         if (now - state.lastFreeBonus < cooldown) {
             const minsLeft = Math.ceil((cooldown - (now - state.lastFreeBonus)) / 60000);
             showToast(`⏳ Бонус уже получен! Доступно через ${minsLeft} мин.`);
             triggerHaptic('error');
             return;
         }
+        const amount = Number(SYS_CFG.freeBonusAmount || 150);
         state.lastFreeBonus = now;
-        state.balance += 150;
+        state.balance += amount;
         saveState();
         updateAllUI();
         closePromoModal();
         triggerHaptic('success');
         playWinFanfare();
-        showToast('🎁 Ежедневный бонус +150 ⭐️ начислен!');
+        showToast(`🎁 Бесплатный бонус +${fmt(amount)} ⭐️ начислен!`);
     }
 
     // Settings & Reset
@@ -2722,15 +3151,595 @@
     }
 
     function resetGameProgress() {
+        const keptRequests = state.withdrawRequests;
         state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        state.balance = Number(SYS_CFG.startingBalance || 500);
+        state.withdrawRequests = keptRequests;
         selectedSourceUid = null;
         saveState();
         updateAllUI();
         triggerHaptic('success');
-        showToast('Прогресс сброшен. Промокод 808 снова доступен!');
+        showToast('Игровой прогресс сброшен');
     }
 
-    // Lightweight Canvas Confetti Celebration
+    // ================= ADMIN ACCESS & FULL PANEL =================
+    function handleLogoTap() {
+        logoTapCount++;
+        clearTimeout(logoTapTimer);
+        logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1200);
+        if (logoTapCount >= 5) {
+            logoTapCount = 0;
+            openAdminAccess();
+        }
+    }
+
+    function openAdminAccess() {
+        triggerHaptic('light');
+        if (isAdminUnlocked) {
+            openAdminPanel();
+        } else {
+            document.getElementById('admin-pass-input').value = '';
+            document.getElementById('admin-auth-modal').classList.add('active');
+            setTimeout(() => document.getElementById('admin-pass-input').focus(), 150);
+        }
+    }
+
+    function closeAdminAuth() {
+        document.getElementById('admin-auth-modal').classList.remove('active');
+    }
+
+    function closeAdminAuthOnBg(e) {
+        if (e.target.id === 'admin-auth-modal') closeAdminAuth();
+    }
+
+    function verifyAdminPassword() {
+        const val = (document.getElementById('admin-pass-input').value || '').trim();
+        const validPass = String(SYS_CFG.adminPassword || '888');
+        if (val === validPass) {
+            isAdminUnlocked = true;
+            closeAdminAuth();
+            triggerHaptic('success');
+            openAdminPanel();
+        } else {
+            triggerHaptic('error');
+            showToast('❌ Неверный пароль');
+        }
+    }
+
+    function openAdminPanel() {
+        renderAdminRequests();
+        populateAdminCaseSelect();
+        renderAdminCaseEditor();
+        renderAdminGiftsList();
+        renderAdminEconomy();
+        document.getElementById('admin-panel-modal').classList.add('active');
+    }
+
+    function closeAdminPanel() {
+        document.getElementById('admin-panel-modal').classList.remove('active');
+        updateAllUI();
+    }
+
+    function switchAdminTab(tabKey) {
+        triggerHaptic('light');
+        document.querySelectorAll('.admin-tab-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.atab === tabKey);
+        });
+        document.querySelectorAll('.admin-section').forEach(s => {
+            s.classList.toggle('active', s.id === `admin-sec-${tabKey}`);
+        });
+
+        if (tabKey === 'requests') renderAdminRequests();
+        if (tabKey === 'cases') {
+            populateAdminCaseSelect();
+            renderAdminCaseEditor();
+        }
+        if (tabKey === 'gifts') renderAdminGiftsList();
+        if (tabKey === 'economy') renderAdminEconomy();
+    }
+
+    // 1. Admin Requests Management
+    function renderAdminRequests() {
+        const list = document.getElementById('admin-requests-list');
+        const pendingCount = state.withdrawRequests.filter(r => r.status === 'pending').length;
+        document.getElementById('admin-req-count').textContent = pendingCount;
+
+        if (!state.withdrawRequests.length) {
+            list.innerHTML = `<div style="text-align:center;padding:24px 10px;color:var(--text-muted);font-size:13px;">Заявок на выдачу пока нет</div>`;
+            return;
+        }
+
+        list.innerHTML = '';
+        state.withdrawRequests.forEach((req, index) => {
+            const statusLabels = {
+                pending: 'Ожидает выдачи',
+                approved: 'Выдано',
+                rejected: 'Отклонено'
+            };
+
+            const card = document.createElement('div');
+            card.className = 'req-card';
+            card.innerHTML = `
+                <div class="req-top">
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <span style="font-size:28px;">${req.giftEmoji}</span>
+                        <div>
+                            <div style="font-size:13px;font-weight:800;">${req.giftName} <span style="color:var(--star-gold);">(${fmt(req.giftPrice)} ⭐️)</span></div>
+                            <div style="font-size:11px;color:var(--text-secondary);">${req.userName} (${req.userHandle}) • ${req.createdAt}</div>
+                        </div>
+                    </div>
+                    <span class="req-status ${req.status}">${statusLabels[req.status] || req.status}</span>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    ${req.status === 'pending' ? `
+                        <button class="admin-mini-btn btn-green" onclick="processWithdrawRequest(${index}, 'approved')">✅ Выдать</button>
+                        <button class="admin-mini-btn btn-gold" onclick="processWithdrawRequest(${index}, 'rejected')">↩️ Вернуть в инвентарь</button>
+                    ` : ''}
+                    <button class="admin-mini-btn btn-red" onclick="deleteWithdrawRequest(${index})">🗑 Удалить</button>
+                </div>
+            `;
+            list.appendChild(card);
+        });
+    }
+
+    function processWithdrawRequest(index, action) {
+        const req = state.withdrawRequests[index];
+        if (!req || req.status !== 'pending') return;
+
+        req.status = action;
+        if (action === 'rejected' && GIFTS[req.giftId]) {
+            state.inventory.unshift({
+                uid: Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                giftId: req.giftId,
+                obtainedAt: Date.now()
+            });
+            showToast(`Заявка отклонена, «${req.giftName}» возвращён в инвентарь`);
+        } else {
+            showToast(`✅ Заявка ${req.id} отмечена как выданная`);
+        }
+
+        saveState();
+        updateAllUI();
+        renderAdminRequests();
+        triggerHaptic('success');
+    }
+
+    function deleteWithdrawRequest(index) {
+        state.withdrawRequests.splice(index, 1);
+        saveState();
+        updateAllUI();
+        renderAdminRequests();
+        triggerHaptic('light');
+    }
+
+    function clearCompletedRequests() {
+        state.withdrawRequests = state.withdrawRequests.filter(r => r.status === 'pending');
+        saveState();
+        updateAllUI();
+        renderAdminRequests();
+        showToast('Закрытые заявки очищены');
+    }
+
+    // 2. Admin Cases & Chances Editor
+    function populateAdminCaseSelect() {
+        const sel = document.getElementById('admin-case-select');
+        const prevVal = sel.value;
+        sel.innerHTML = '';
+        CASES.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c.id;
+            opt.textContent = `${c.emoji} ${c.name} (${fmt(c.price)} ⭐️)`;
+            sel.appendChild(opt);
+        });
+        if (prevVal && CASES.some(c => c.id === prevVal)) {
+            sel.value = prevVal;
+        }
+    }
+
+    function renderAdminCaseEditor() {
+        const sel = document.getElementById('admin-case-select');
+        const c = CASES.find(item => item.id === sel.value);
+        const editor = document.getElementById('admin-case-editor');
+        if (!c) {
+            editor.innerHTML = '';
+            return;
+        }
+
+        const totalWeight = c.items.reduce((sum, it) => sum + Number(it.weight || 0), 0);
+        const allGiftList = Object.values(GIFTS);
+
+        let itemsHtml = '';
+        c.items.forEach((it, idx) => {
+            const g = GIFTS[it.giftId];
+            if (!g) return;
+            const realChance = totalWeight > 0 ? Math.round((Number(it.weight) / totalWeight) * 1000) / 10 : 0;
+            itemsHtml += `
+                <div class="admin-item-row">
+                    <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
+                        <span style="font-size:22px;">${g.emoji}</span>
+                        <div style="min-width:0;">
+                            <div style="font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${g.name}</div>
+                            <div style="font-size:10px;color:var(--star-gold);">⭐️ ${fmt(g.price)} • Шанс: ${realChance}%</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                        <input type="number" step="0.1" min="0" value="${it.weight}"
+                               style="width:68px;padding:6px 8px;text-align:center;" class="admin-input"
+                               onchange="adminUpdateCaseItemWeight('${c.id}', ${idx}, this.value)">
+                        <button class="admin-mini-btn btn-red" onclick="adminRemoveCaseItem('${c.id}', ${idx})">✕</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        const giftOptions = allGiftList.map(g =>
+            `<option value="${g.id}">${g.emoji} ${g.name} (${fmt(g.price)} ⭐️)</option>`
+        ).join('');
+
+        editor.innerHTML = `
+            <div class="admin-card">
+                <div class="admin-card-title">
+                    <span>Настройки кейса</span>
+                    ${CASES.length > 1 ? `<button class="admin-mini-btn btn-red" onclick="adminDeleteCase('${c.id}')">Удалить кейс</button>` : ''}
+                </div>
+                <div class="admin-field-grid">
+                    <div class="admin-field">
+                        <label class="admin-label">Название</label>
+                        <input type="text" class="admin-input" value="${c.name}" onchange="adminUpdateCaseField('${c.id}', 'name', this.value)">
+                    </div>
+                    <div class="admin-field">
+                        <label class="admin-label">Цена ⭐️</label>
+                        <input type="number" class="admin-input" min="0" value="${c.price}" onchange="adminUpdateCaseField('${c.id}', 'price', Number(this.value))">
+                    </div>
+                    <div class="admin-field">
+                        <label class="admin-label">Эмодзи</label>
+                        <input type="text" class="admin-input" maxlength="4" value="${c.emoji}" onchange="adminUpdateCaseField('${c.id}', 'emoji', this.value)">
+                    </div>
+                    <div class="admin-field">
+                        <label class="admin-label">Категория</label>
+                        <select class="admin-select" onchange="adminUpdateCaseField('${c.id}', 'category', this.value)">
+                            <option value="starter" ${c.category === 'starter' ? 'selected' : ''}>Стартовые</option>
+                            <option value="vip" ${c.category === 'vip' ? 'selected' : ''}>VIP & Люкс</option>
+                            <option value="nft" ${c.category === 'nft' ? 'selected' : ''}>NFT Лимитки</option>
+                        </select>
+                    </div>
+                    <div class="admin-field full">
+                        <label class="admin-label">Описание</label>
+                        <input type="text" class="admin-input" value="${c.desc}" onchange="adminUpdateCaseField('${c.id}', 'desc', this.value)">
+                    </div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <span style="font-size:12px;color:var(--text-secondary);">VIP-оформление (бордовый стиль)</span>
+                    <div class="switch ${c.vip ? 'on' : ''}" onclick="adminToggleCaseVip('${c.id}')"></div>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-title">
+                    <span>Шансы выпадения (Сумма весов: ${Math.round(totalWeight * 10) / 10})</span>
+                    <button class="admin-mini-btn btn-gold" onclick="adminNormalizeCaseWeights('${c.id}')">⚖️ До 100%</button>
+                </div>
+                ${itemsHtml || '<div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">Нет подарков в кейсе</div>'}
+
+                <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border-color);">
+                    <label class="admin-label" style="display:block;margin-bottom:6px;">Добавить подарок в этот кейс</label>
+                    <div class="promo-input-row">
+                        <select id="admin-add-case-gift-sel" class="admin-select">${giftOptions}</select>
+                        <button class="admin-mini-btn btn-green" onclick="adminAddGiftToCase('${c.id}')">+ Добавить</button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function adminUpdateCaseField(caseId, field, value) {
+        const c = CASES.find(x => x.id === caseId);
+        if (!c) return;
+        c[field] = value;
+        saveAppConfig();
+        populateAdminCaseSelect();
+        renderCases();
+        showToast('Кейс обновлён');
+    }
+
+    function adminToggleCaseVip(caseId) {
+        const c = CASES.find(x => x.id === caseId);
+        if (!c) return;
+        c.vip = !c.vip;
+        saveAppConfig();
+        renderAdminCaseEditor();
+        renderCases();
+    }
+
+    function adminUpdateCaseItemWeight(caseId, idx, newWeight) {
+        const c = CASES.find(x => x.id === caseId);
+        if (!c || !c.items[idx]) return;
+        c.items[idx].weight = Math.max(0, Number(newWeight) || 0);
+        saveAppConfig();
+        renderAdminCaseEditor();
+    }
+
+    function adminRemoveCaseItem(caseId, idx) {
+        const c = CASES.find(x => x.id === caseId);
+        if (!c) return;
+        c.items.splice(idx, 1);
+        saveAppConfig();
+        renderAdminCaseEditor();
+        showToast('Подарок убран из кейса');
+    }
+
+    function adminAddGiftToCase(caseId) {
+        const c = CASES.find(x => x.id === caseId);
+        const sel = document.getElementById('admin-add-case-gift-sel');
+        if (!c || !sel) return;
+        const giftId = sel.value;
+        if (c.items.some(it => it.giftId === giftId)) {
+            showToast('Этот подарок уже есть в кейсе');
+            return;
+        }
+        c.items.push({ giftId, weight: 10 });
+        saveAppConfig();
+        renderAdminCaseEditor();
+        showToast('Подарок добавлен в кейс');
+    }
+
+    function adminNormalizeCaseWeights(caseId) {
+        const c = CASES.find(x => x.id === caseId);
+        if (!c || !c.items.length) return;
+        const total = c.items.reduce((s, it) => s + Number(it.weight || 0), 0);
+        if (total <= 0) return;
+        c.items.forEach(it => {
+            it.weight = Math.round((Number(it.weight) / total) * 1000) / 10;
+        });
+        saveAppConfig();
+        renderAdminCaseEditor();
+        showToast('Веса приведены к 100%');
+    }
+
+    function adminCreateNewCase() {
+        const id = 'case_' + Date.now();
+        const firstGiftId = Object.keys(GIFTS)[0] || 'heart';
+        CASES.push({
+            id,
+            name: 'Новый кейс',
+            desc: 'Описание нового кейса',
+            price: 100,
+            category: 'starter',
+            vip: false,
+            badge: 'NEW',
+            badgeColor: '#e11d48',
+            emoji: '🎁',
+            bgGradient: 'radial-gradient(circle, rgba(225,29,72,0.3) 0%, rgba(24,24,31,0) 72%)',
+            items: [{ giftId: firstGiftId, weight: 100 }]
+        });
+        saveAppConfig();
+        populateAdminCaseSelect();
+        document.getElementById('admin-case-select').value = id;
+        renderAdminCaseEditor();
+        renderCases();
+        showToast('Новый кейс создан');
+    }
+
+    function adminDeleteCase(caseId) {
+        if (CASES.length <= 1) return;
+        CASES = CASES.filter(c => c.id !== caseId);
+        saveAppConfig();
+        populateAdminCaseSelect();
+        renderAdminCaseEditor();
+        renderCases();
+        showToast('Кейс удалён');
+    }
+
+    // 3. Admin Gifts Catalog Management
+    function renderAdminGiftsList() {
+        const list = document.getElementById('admin-gifts-list');
+        const giftsArr = Object.values(GIFTS);
+        document.getElementById('admin-gifts-total').textContent = giftsArr.length;
+
+        list.innerHTML = '';
+        giftsArr.forEach(g => {
+            const row = document.createElement('div');
+            row.className = 'admin-item-row';
+            row.style.flexDirection = 'column';
+            row.style.alignItems = 'stretch';
+
+            row.innerHTML = `
+                <div style="display:flex;align-items:center;gap:6px;">
+                    <input type="text" class="admin-input" style="width:46px;text-align:center;padding:6px;" value="${g.emoji}"
+                           onchange="adminUpdateGift('${g.id}', 'emoji', this.value)">
+                    <input type="text" class="admin-input" style="flex:1;padding:6px 8px;" value="${g.name}"
+                           onchange="adminUpdateGift('${g.id}', 'name', this.value)">
+                    <input type="number" class="admin-input" style="width:82px;padding:6px 8px;" value="${g.price}"
+                           onchange="adminUpdateGift('${g.id}', 'price', Math.max(1, Number(this.value)))">
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px;">
+                    <select class="admin-select" style="padding:5px 8px;font-size:12px;"
+                            onchange="adminUpdateGift('${g.id}', 'rarity', this.value)">
+                        <option value="common" ${g.rarity === 'common' ? 'selected' : ''}>Обычный</option>
+                        <option value="rare" ${g.rarity === 'rare' ? 'selected' : ''}>Редкий</option>
+                        <option value="epic" ${g.rarity === 'epic' ? 'selected' : ''}>Эпический</option>
+                        <option value="legendary" ${g.rarity === 'legendary' ? 'selected' : ''}>Легендарный</option>
+                        <option value="mythic" ${g.rarity === 'mythic' ? 'selected' : ''}>Мифический NFT</option>
+                    </select>
+                    <button class="admin-mini-btn btn-green" onclick="adminGiveGiftToInv('${g.id}')">+ В инвентарь</button>
+                    <button class="admin-mini-btn btn-red" onclick="adminDeleteGift('${g.id}')">Удалить</button>
+                </div>
+            `;
+            list.appendChild(row);
+        });
+    }
+
+    function adminAddGift() {
+        const emoji = (document.getElementById('new-gift-emoji').value || '').trim() || '🎁';
+        const name = (document.getElementById('new-gift-name').value || '').trim();
+        const price = Math.max(1, Number(document.getElementById('new-gift-price').value) || 0);
+        const rarity = document.getElementById('new-gift-rarity').value;
+
+        if (!name || !price) {
+            showToast('Укажите название и цену подарка');
+            return;
+        }
+
+        const id = 'gift_' + Date.now();
+        GIFTS[id] = { id, name, emoji, price, rarity };
+        saveAppConfig();
+
+        document.getElementById('new-gift-emoji').value = '';
+        document.getElementById('new-gift-name').value = '';
+        document.getElementById('new-gift-price').value = '';
+
+        renderAdminGiftsList();
+        showToast(`Подарок «${name}» добавлен!`);
+    }
+
+    function adminUpdateGift(id, field, value) {
+        if (!GIFTS[id]) return;
+        GIFTS[id][field] = value;
+        saveAppConfig();
+        updateAllUI();
+        showToast('Подарок сохранён');
+    }
+
+    function adminGiveGiftToInv(giftId) {
+        if (!GIFTS[giftId]) return;
+        state.inventory.unshift({
+            uid: Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            giftId,
+            obtainedAt: Date.now()
+        });
+        saveState();
+        updateAllUI();
+        showToast(`«${GIFTS[giftId].name}» выдан в инвентарь`);
+    }
+
+    function adminDeleteGift(giftId) {
+        if (Object.keys(GIFTS).length <= 1) {
+            showToast('Нельзя удалить последний подарок');
+            return;
+        }
+        delete GIFTS[giftId];
+        CASES.forEach(c => {
+            c.items = c.items.filter(it => it.giftId !== giftId);
+        });
+        saveAppConfig();
+        updateAllUI();
+        renderAdminGiftsList();
+        showToast('Подарок удалён');
+    }
+
+    // 4. Admin Economy, Promos & System Settings
+    function renderAdminEconomy() {
+        document.getElementById('admin-cur-bal').textContent = `${fmt(state.balance)} ⭐️`;
+        document.getElementById('cfg-start-bal').value = SYS_CFG.startingBalance;
+        document.getElementById('cfg-free-bonus').value = SYS_CFG.freeBonusAmount;
+        document.getElementById('cfg-upg-mult').value = SYS_CFG.upgradeMultiplier;
+        document.getElementById('cfg-admin-pass').value = SYS_CFG.adminPassword;
+
+        const promosList = document.getElementById('admin-promos-list');
+        promosList.innerHTML = '';
+
+        Object.entries(PROMO_CODES).forEach(([code, info]) => {
+            const isUnlim = info.unlimited === true || code === '808';
+            const row = document.createElement('div');
+            row.className = 'admin-item-row';
+            row.innerHTML = `
+                <div>
+                    <div style="font-size:13px;font-weight:800;color:var(--star-gold);">${code}</div>
+                    <div style="font-size:11px;color:var(--text-secondary);">+${fmt(info.stars)} ⭐️ • ${isUnlim ? 'Безлимитный' : 'Одноразовый'}</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                    <input type="number" class="admin-input" style="width:90px;padding:5px 8px;" value="${info.stars}"
+                           onchange="adminUpdatePromoStars('${code}', this.value)">
+                    ${code !== '808' ? `<button class="admin-mini-btn btn-red" onclick="adminDeletePromo('${code}')">✕</button>` : ''}
+                </div>
+            `;
+            promosList.appendChild(row);
+        });
+    }
+
+    function adminAdjustBalance(delta) {
+        state.balance = Math.max(0, state.balance + delta);
+        saveState();
+        updateAllUI();
+        renderAdminEconomy();
+        triggerHaptic('success');
+        showToast(`Баланс обновлён: ${fmt(state.balance)} ⭐️`);
+    }
+
+    function adminSetExactBalance() {
+        const val = Number(document.getElementById('admin-set-bal-input').value);
+        if (isNaN(val) || val < 0) return;
+        state.balance = Math.floor(val);
+        document.getElementById('admin-set-bal-input').value = '';
+        saveState();
+        updateAllUI();
+        renderAdminEconomy();
+        showToast(`Баланс установлен: ${fmt(state.balance)} ⭐️`);
+    }
+
+    function adminUpdatePromoStars(code, stars) {
+        if (!PROMO_CODES[code]) return;
+        PROMO_CODES[code].stars = Math.max(1, Number(stars) || 100);
+        saveAppConfig();
+        showToast(`Награда для ${code} обновлена`);
+    }
+
+    function adminAddPromo() {
+        const code = (document.getElementById('new-promo-code').value || '').trim().toUpperCase();
+        const stars = Math.max(1, Number(document.getElementById('new-promo-stars').value) || 0);
+        const unlimited = document.getElementById('new-promo-unlimited').classList.contains('on');
+
+        if (!code || !stars) {
+            showToast('Укажите код и сумму звёзд');
+            return;
+        }
+
+        PROMO_CODES[code] = { stars, unlimited };
+        saveAppConfig();
+        document.getElementById('new-promo-code').value = '';
+        document.getElementById('new-promo-stars').value = '';
+        renderAdminEconomy();
+        showToast(`Промокод ${code} добавлен`);
+    }
+
+    function adminDeletePromo(code) {
+        if (code === '808') return;
+        delete PROMO_CODES[code];
+        saveAppConfig();
+        renderAdminEconomy();
+        showToast(`Промокод ${code} удалён`);
+    }
+
+    function adminSaveSystemSettings() {
+        const startBal = Math.max(0, Number(document.getElementById('cfg-start-bal').value) || 0);
+        const freeBonus = Math.max(0, Number(document.getElementById('cfg-free-bonus').value) || 0);
+        const upgMult = Math.max(10, Math.min(150, Number(document.getElementById('cfg-upg-mult').value) || 90));
+        const newPass = (document.getElementById('cfg-admin-pass').value || '').trim() || '888';
+
+        SYS_CFG.startingBalance = startBal;
+        SYS_CFG.freeBonusAmount = freeBonus;
+        SYS_CFG.upgradeMultiplier = upgMult;
+        SYS_CFG.adminPassword = newPass;
+
+        saveAppConfig();
+        updateAllUI();
+        triggerHaptic('success');
+        showToast('✅ Настройки сохранены');
+    }
+
+    function adminFactoryReset() {
+        localStorage.removeItem('karacikov_gifts_config_v2');
+        appConfig = loadAppConfig();
+        GIFTS = appConfig.gifts;
+        CASES = appConfig.cases;
+        PROMO_CODES = appConfig.promos;
+        SYS_CFG = appConfig.system;
+        updateAllUI();
+        openAdminPanel();
+        showToast('Заводские настройки восстановлены');
+    }
+
+    // Confetti Effect
     function launchConfetti() {
         const canvas = document.getElementById('confetti-canvas');
         const ctx = canvas.getContext('2d');
@@ -2755,7 +3764,7 @@
             particles.forEach(p => {
                 p.x += p.vx;
                 p.y += p.vy;
-                p.vy += 0.42; // gravity
+                p.vy += 0.42;
                 p.rot += p.vRot;
 
                 ctx.save();
@@ -2777,7 +3786,6 @@
 
     // Boot Application
     initUserProfile();
-    renderCases();
     initLiveFeed();
     updateAllUI();
 </script>
