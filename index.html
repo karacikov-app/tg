@@ -27,7 +27,6 @@
             --emerald: #10b981;
             --emerald-soft: rgba(16, 185, 129, 0.15);
             --blue: #3b82f6;
-            --purple: #a855f7;
 
             --safe-top: env(safe-area-inset-top, 0px);
             --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -54,8 +53,8 @@
             padding-top: calc(66px + var(--safe-top));
             padding-bottom: calc(82px + var(--safe-bottom));
             background-image:
-                radial-gradient(circle at 85% 0%, rgba(136, 19, 55, 0.22) 0%, transparent 45%),
-                radial-gradient(circle at 10% 35%, rgba(234, 179, 8, 0.06) 0%, transparent 40%);
+                radial-gradient(circle at 85% 0%, rgba(136, 19, 55, 0.24) 0%, transparent 45%),
+                radial-gradient(circle at 10% 35%, rgba(234, 179, 8, 0.07) 0%, transparent 40%);
         }
 
         /* Header */
@@ -66,7 +65,7 @@
             right: 0;
             height: calc(66px + var(--safe-top));
             padding: var(--safe-top) 16px 0;
-            background: rgba(7, 8, 10, 0.86);
+            background: rgba(7, 8, 10, 0.88);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border);
@@ -163,7 +162,7 @@
         .container {
             max-width: 540px;
             margin: 0 auto;
-            padding: 14px 16px;
+            padding: 12px 16px 14px;
         }
 
         .view {
@@ -180,21 +179,80 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Sync notice */
-        .sync-banner {
-            display: none;
-            background: rgba(234, 179, 8, 0.12);
-            border: 1px solid rgba(234, 179, 8, 0.35);
-            border-radius: 14px;
-            padding: 10px 12px;
-            margin-bottom: 14px;
-            font-size: 12px;
-            color: var(--gold-bright);
-            line-height: 1.4;
+        /* Live Sync Strip */
+        .sync-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+            padding: 7px 12px;
+            border-radius: 12px;
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.24);
+            font-size: 11px;
+            font-weight: 700;
+            color: #6ee7b7;
         }
 
-        .sync-banner.show {
-            display: block;
+        .sync-strip.demo {
+            background: rgba(234, 179, 8, 0.1);
+            border-color: rgba(234, 179, 8, 0.3);
+            color: var(--gold-bright);
+        }
+
+        .sync-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sync-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--emerald);
+            box-shadow: 0 0 8px var(--emerald);
+        }
+
+        .sync-strip.demo .sync-dot {
+            background: var(--gold);
+            box-shadow: 0 0 8px var(--gold);
+        }
+
+        .tax-timer {
+            color: var(--text-sub);
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+        }
+
+        /* Delta Highlight Pills */
+        .delta-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 999px;
+            margin-left: 6px;
+            vertical-align: middle;
+            animation: popDelta 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .delta-badge.pos {
+            background: var(--emerald-soft);
+            color: var(--emerald);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+
+        .delta-badge.neg {
+            background: var(--crimson-soft);
+            color: #fb7185;
+            border: 1px solid rgba(225, 29, 72, 0.35);
+        }
+
+        @keyframes popDelta {
+            from { opacity: 0; transform: scale(0.7); }
+            to { opacity: 1; transform: scale(1); }
         }
 
         /* Hero Treasury Card */
@@ -205,7 +263,7 @@
             padding: 18px 18px 16px;
             margin-bottom: 14px;
             background: linear-gradient(145deg, #2a0a16 0%, #151821 55%, #11131b 100%);
-            border: 1px solid rgba(225, 29, 72, 0.34);
+            border: 1px solid rgba(225, 29, 72, 0.36);
             box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
         }
 
@@ -234,12 +292,19 @@
             border: 1px solid rgba(234, 179, 8, 0.25);
         }
 
+        .treasury-amount-row {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
         .treasury-amount {
             font-size: 31px;
             font-weight: 800;
             letter-spacing: -0.8px;
             font-variant-numeric: tabular-nums;
-            margin-bottom: 10px;
             color: #ffffff;
         }
 
@@ -301,6 +366,11 @@
             font-size: 12px;
             font-weight: 600;
             color: var(--text-sub);
+        }
+
+        .kpi-val-wrap {
+            display: flex;
+            align-items: center;
         }
 
         .kpi-val {
@@ -786,8 +856,13 @@
 
 <main class="container">
 
-    <div class="sync-banner" id="sync-banner">
-        Чтобы видеть реальные данные и подписывать указы прямо отсюда, запустите бота командой <b>/start</b> и нажмите кнопку <b>«📊 Кабинет Министра»</b> внизу чата.
+    <!-- Live Sync Strip -->
+    <div class="sync-strip" id="sync-strip">
+        <div class="sync-left">
+            <span class="sync-dot"></span>
+            <span id="sync-status-text">Синхронизация...</span>
+        </div>
+        <span class="tax-timer" id="tax-countdown">Налоги: -- мин</span>
     </div>
 
     <!-- VIEW 1: DASHBOARD -->
@@ -797,7 +872,10 @@
                 <span class="treasury-label">Бюджет города</span>
                 <span class="tax-chip" id="dash-tax-chip">Сбалансированные налоги</span>
             </div>
-            <div class="treasury-amount" id="dash-budget">8.5 млн ₽</div>
+            <div class="treasury-amount-row">
+                <div class="treasury-amount" id="dash-budget">8.5 млн ₽</div>
+                <span id="delta-budget"></span>
+            </div>
             <div class="treasury-footer">
                 <span class="income-badge" id="dash-income">+1.2 млн ₽/час</span>
                 <span class="pending-badge" id="dash-pending">📥 Ждут ответа: 0</span>
@@ -808,7 +886,10 @@
             <div class="kpi-card">
                 <div class="kpi-head">
                     <span class="kpi-title">⭐️ Репутация</span>
-                    <span class="kpi-val" id="val-rep" style="color:var(--gold);">55%</span>
+                    <div class="kpi-val-wrap">
+                        <span class="kpi-val" id="val-rep" style="color:var(--gold);">55%</span>
+                        <span id="delta-rep"></span>
+                    </div>
                 </div>
                 <div class="progress-track">
                     <div class="progress-fill" id="bar-rep" style="width:55%;background:linear-gradient(90deg,#d97706,#fde047);"></div>
@@ -819,7 +900,10 @@
             <div class="kpi-card">
                 <div class="kpi-head">
                     <span class="kpi-title">❤️ Граждане</span>
-                    <span class="kpi-val" id="val-trust" style="color:var(--crimson);">55%</span>
+                    <div class="kpi-val-wrap">
+                        <span class="kpi-val" id="val-trust" style="color:var(--crimson);">55%</span>
+                        <span id="delta-trust"></span>
+                    </div>
                 </div>
                 <div class="progress-track">
                     <div class="progress-fill" id="bar-trust" style="width:55%;background:linear-gradient(90deg,#9f1239,#fb7185);"></div>
@@ -830,7 +914,10 @@
             <div class="kpi-card">
                 <div class="kpi-head">
                     <span class="kpi-title">🛡 Порядок</span>
-                    <span class="kpi-val" id="val-order" style="color:var(--blue);">55%</span>
+                    <div class="kpi-val-wrap">
+                        <span class="kpi-val" id="val-order" style="color:var(--blue);">55%</span>
+                        <span id="delta-order"></span>
+                    </div>
                 </div>
                 <div class="progress-track">
                     <div class="progress-fill" id="bar-order" style="width:55%;background:linear-gradient(90deg,#1d4ed8,#60a5fa);"></div>
@@ -841,7 +928,10 @@
             <div class="kpi-card">
                 <div class="kpi-head">
                     <span class="kpi-title">💼 Экономика</span>
-                    <span class="kpi-val" id="val-econ" style="color:var(--emerald);">55%</span>
+                    <div class="kpi-val-wrap">
+                        <span class="kpi-val" id="val-econ" style="color:var(--emerald);">55%</span>
+                        <span id="delta-econ"></span>
+                    </div>
                 </div>
                 <div class="progress-track">
                     <div class="progress-fill" id="bar-econ" style="width:55%;background:linear-gradient(90deg,#059669,#34d399);"></div>
@@ -1032,10 +1122,14 @@
         tr: [[55, 55]],
         h: [],
         nt: 0,
+        lt: 0,
+        ts: 0,
+        bu: "",
         src: "demo"
     };
 
     let state = null;
+    let deltas = { b: 0, r: 0, t: 0, o: 0, e: 0 };
     let isSynced = false;
 
     function decodeBase64UrlUtf8(b64) {
@@ -1050,16 +1144,35 @@
     function loadState() {
         let cached = null;
         try {
-            const rawCache = localStorage.getItem('minister_sim_cache_v1');
+            const rawCache = localStorage.getItem('minister_sim_cache_v2');
             if (rawCache) cached = JSON.parse(rawCache);
         } catch (e) {}
+
+        deltas = { b: 0, r: 0, t: 0, o: 0, e: 0 };
 
         const hash = window.location.hash || '';
         const match = hash.match(/s=([A-Za-z0-9\-_]+)/);
         if (match && match[1]) {
             try {
                 const parsed = JSON.parse(decodeBase64UrlUtf8(match[1]));
-                // Merge history with cached history so archive stays rich
+
+                // Защита: если случайно открыли старую кнопку из истории чата, а в кэше есть более свежий снимок
+                if (cached && cached.ts && parsed.ts && parsed.ts < cached.ts) {
+                    state = { ...DEMO_STATE, ...cached, src: parsed.src || cached.src };
+                    isSynced = true;
+                    return;
+                }
+
+                // Считаем дельты изменений с прошлого открытия для мгновенного визуального отклика
+                if (cached && cached.ts && parsed.ts && parsed.ts > cached.ts) {
+                    deltas.b = (parsed.b || 0) - (cached.b || 0);
+                    deltas.r = (parsed.r || 0) - (cached.r || 0);
+                    deltas.t = (parsed.t || 0) - (cached.t || 0);
+                    deltas.o = (parsed.o || 0) - (cached.o || 0);
+                    deltas.e = (parsed.e || 0) - (cached.e || 0);
+                }
+
+                // Объединяем историю решений с локальным архивом
                 const incomingHist = Array.isArray(parsed.h) ? parsed.h : [];
                 const oldHist = cached && Array.isArray(cached.h) ? cached.h : [];
                 const seen = new Set();
@@ -1071,11 +1184,12 @@
                         merged.push(item);
                     }
                 });
-                parsed.h = merged.slice(0, 20);
+                parsed.h = merged.slice(0, 25);
+
                 state = { ...DEMO_STATE, ...parsed };
                 isSynced = true;
                 try {
-                    localStorage.setItem('minister_sim_cache_v1', JSON.stringify(state));
+                    localStorage.setItem('minister_sim_cache_v2', JSON.stringify(state));
                 } catch (e) {}
                 return;
             } catch (e) {
@@ -1122,7 +1236,7 @@
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
     function switchView(name) {
@@ -1134,19 +1248,47 @@
         });
     }
 
+    function buildDeepLinkCmd(payload) {
+        if (payload.action === 'buy_project') return `act_proj_${payload.id}`;
+        if (payload.action === 'set_tax') return `act_tax_${payload.mode}`;
+        if (payload.action === 'set_rhythm') return `act_rhythm_${payload.mode}`;
+        if (payload.action === 'request_appeal') return `act_next`;
+        return null;
+    }
+
     function sendBotAction(payload) {
         haptic('medium');
+        // 1. Если открыто с ReplyKeyboard — используем мгновенный sendData
         if (tg && state.src === 'kb') {
             try {
                 tg.sendData(JSON.stringify(payload));
                 return;
             } catch (e) {}
         }
-        if (payload.action === 'request_appeal') {
-            showToast('Нажмите «📥 Взять обращение» в чате с ботом');
-        } else {
-            showToast('Чтобы подписывать указы отсюда, откройте кабинет кнопкой «📊 Кабинет Министра» внизу чата');
+        // 2. Если открыто с Inline-кнопки (живой сводки/результата) или Меню — отправляем через deep link прямо в бота!
+        const cmd = buildDeepLinkCmd(payload);
+        if (tg && cmd && state.bu) {
+            try {
+                tg.openTelegramLink(`https://t.me/${state.bu}?start=${cmd}`);
+                setTimeout(() => { try { tg.close(); } catch (e) {} }, 120);
+                return;
+            } catch (e) {}
         }
+        showToast('Откройте кабинет из бота (/start), чтобы исполнять указы напрямую');
+    }
+
+    function renderDeltaBadge(elId, diff, isMoney = false) {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        if (!diff) {
+            el.innerHTML = '';
+            return;
+        }
+        const cls = diff > 0 ? 'pos' : 'neg';
+        const txt = isMoney
+            ? `${diff > 0 ? '+' : ''}${fmtMoney(diff)}`
+            : `${diff > 0 ? '+' : ''}${diff}%`;
+        el.innerHTML = `<span class="delta-badge ${cls}">${txt}</span>`;
     }
 
     function getStatusNote(val, kind) {
@@ -1172,14 +1314,42 @@
         return 'Застой в бизнесе';
     }
 
-    function getMskTimeInfo() {
-        const now = new Date();
+    function getMskTimeInfo(tsSec = null) {
+        const now = tsSec ? new Date(tsSec * 1000) : new Date();
         const utc = now.getTime() + now.getTimezoneOffset() * 60000;
         const msk = new Date(utc + 3 * 3600000);
         const h = msk.getHours();
         const m = String(msk.getMinutes()).padStart(2, '0');
+        const s = String(msk.getSeconds()).padStart(2, '0');
         const isNight = h >= 22 || h < 8;
-        return { timeStr: `${String(h).padStart(2, '0')}:${m}`, isNight };
+        return { hm: `${String(h).padStart(2, '0')}:${m}`, hms: `${String(h).padStart(2, '0')}:${m}:${s}`, isNight };
+    }
+
+    function updateLiveClocks() {
+        const msk = getMskTimeInfo();
+        const dot = document.getElementById('shift-dot');
+        const shiftTxt = document.getElementById('shift-text');
+        if (state.ps) {
+            dot.className = 'shift-dot paused';
+            shiftTxt.textContent = `Пауза • ${msk.hm}`;
+        } else if (msk.isNight) {
+            dot.className = 'shift-dot night';
+            shiftTxt.textContent = `Ночь • ${msk.hm}`;
+        } else {
+            dot.className = 'shift-dot day';
+            shiftTxt.textContent = `Завал • ${msk.hm}`;
+        }
+
+        const taxEl = document.getElementById('tax-countdown');
+        if (state.lt) {
+            const nowSec = Math.floor(Date.now() / 1000);
+            const left = Math.max(0, (state.lt + 3600) - nowSec);
+            const mins = Math.floor(left / 60);
+            const secs = String(left % 60).padStart(2, '0');
+            taxEl.textContent = left > 0 ? `Сбор налогов: ${mins}:${secs}` : 'Налоги готовы!';
+        } else {
+            taxEl.textContent = `МСК ${msk.hms}`;
+        }
     }
 
     function renderTrendChart(points) {
@@ -1220,60 +1390,64 @@
     }
 
     function renderApp() {
-        document.getElementById('sync-banner').classList.toggle('show', !isSynced);
+        // Sync Strip
+        const strip = document.getElementById('sync-strip');
+        const syncTxt = document.getElementById('sync-status-text');
+        if (isSynced && state.ts) {
+            strip.classList.remove('demo');
+            const syncMsk = getMskTimeInfo(state.ts);
+            syncTxt.textContent = `⚡️ Актуально на ${syncMsk.hms} МСК`;
+        } else if (isSynced) {
+            strip.classList.remove('demo');
+            syncTxt.textContent = '⚡️ Данные синхронизированы';
+        } else {
+            strip.classList.add('demo');
+            syncTxt.textContent = 'Запустите /start в боте для синхронизации';
+        }
 
         // Header
         document.getElementById('hdr-name').textContent = state.n;
         document.getElementById('hdr-rank').textContent = state.rk;
-
-        const msk = getMskTimeInfo();
-        const dot = document.getElementById('shift-dot');
-        const shiftTxt = document.getElementById('shift-text');
-        if (state.ps) {
-            dot.className = 'shift-dot paused';
-            shiftTxt.textContent = `Пауза • ${msk.timeStr}`;
-        } else if (msk.isNight) {
-            dot.className = 'shift-dot night';
-            shiftTxt.textContent = `Ночь • ${msk.timeStr}`;
-        } else {
-            dot.className = 'shift-dot day';
-            shiftTxt.textContent = `Завал • ${msk.timeStr}`;
-        }
+        updateLiveClocks();
 
         // Treasury
         const balEl = document.getElementById('dash-budget');
         balEl.textContent = fmtMoney(state.b);
         balEl.classList.toggle('danger', state.b < 0);
+        renderDeltaBadge('delta-budget', deltas.b, true);
+
         document.getElementById('dash-income').textContent = `+${fmtMoney(state.inc)}/час`;
         document.getElementById('dash-tax-chip').textContent = TAX_LABELS[state.tx] || TAX_LABELS.normal;
         document.getElementById('dash-pending').textContent = `📥 Ждут ответа: ${state.pnd}`;
 
-        // KPIs
-        const setKpi = (key, val) => {
+        // KPIs + Instant Deltas
+        const setKpi = (key, val, diff) => {
             document.getElementById(`val-${key}`).textContent = `${val}%`;
             document.getElementById(`bar-${key}`).style.width = `${Math.max(2, Math.min(100, val))}%`;
             document.getElementById(`note-${key}`).textContent = getStatusNote(val, key);
+            renderDeltaBadge(`delta-${key}`, diff, false);
         };
-        setKpi('rep', state.r);
-        setKpi('trust', state.t);
-        setKpi('order', state.o);
-        setKpi('econ', state.e);
+        setKpi('rep', state.r, deltas.r);
+        setKpi('trust', state.t, deltas.t);
+        setKpi('order', state.o, deltas.o);
+        setKpi('econ', state.e, deltas.e);
 
         // Trend chart
         renderTrendChart(state.tr);
 
         // Analyst Summary
+        const msk = getMskTimeInfo();
         let mood = "";
         if (state.t <= 25 || state.r <= 25) {
             mood = "Критическая зона! СМИ требуют объяснений, а в соцсетях зреет недовольство. Срочно поддержите граждан или запустите пресс-службу.";
         } else if (state.b < 1000000) {
-            mood = "Городская казна истощена. Рассмотрите выгодные инвестпроекты или временно поднимите налоговую ставку.";
+            mood = "Городская казна истощена. Рассмотрите выгодные штрафные решения, инвестпроекты или временно поднимите налоги.";
         } else if (state.t >= 75 && state.r >= 75) {
             mood = "Жители высоко оценивают вашу работу! Город процветает — самое время вложиться в крупные долгосрочные проекты.";
         } else if (msk.isNight) {
-            mood = "Ночная смена в городе проходит спокойно. Приёмная работает в дежурном режиме — поступают только экстренные вызовы.";
+            mood = "Ночная смена проходит спокойно. Приёмная работает в дежурном режиме — поступают только редкие экстренные вызовы.";
         } else {
-            mood = "Днём поток обращений максимальный. Своевременные решения в чате укрепляют ваш рейтинг и разгоняют городскую экономику.";
+            mood = "Днём поток обращений максимальный. В каждом деле доступно 5 стратегий — выбирайте баланс между казной, порядком и людьми.";
         }
         document.getElementById('mood-text').textContent = mood;
 
@@ -1328,10 +1502,10 @@
         } else {
             aList.innerHTML = '';
             hist.forEach(item => {
-                const deltas = [];
-                if (item.db) deltas.push(`<span class="delta-chip ${item.db > 0 ? 'pos' : 'neg'}">💰 ${item.db > 0 ? '+' : ''}${fmtMoney(item.db)}</span>`);
-                if (item.dr) deltas.push(`<span class="delta-chip ${item.dr > 0 ? 'pos' : 'neg'}">⭐️ ${item.dr > 0 ? '+' : ''}${item.dr}%</span>`);
-                if (item.dt) deltas.push(`<span class="delta-chip ${item.dt > 0 ? 'pos' : 'neg'}">❤️ ${item.dt > 0 ? '+' : ''}${item.dt}%</span>`);
+                const del = [];
+                if (item.db) del.push(`<span class="delta-chip ${item.db > 0 ? 'pos' : 'neg'}">💰 ${item.db > 0 ? '+' : ''}${fmtMoney(item.db)}</span>`);
+                if (item.dr) del.push(`<span class="delta-chip ${item.dr > 0 ? 'pos' : 'neg'}">⭐️ ${item.dr > 0 ? '+' : ''}${item.dr}%</span>`);
+                if (item.dt) del.push(`<span class="delta-chip ${item.dt > 0 ? 'pos' : 'neg'}">❤️ ${item.dt > 0 ? '+' : ''}${item.dt}%</span>`);
 
                 const card = document.createElement('div');
                 card.className = 'news-card';
@@ -1342,7 +1516,7 @@
                     </div>
                     <div class="news-title">${item.t}</div>
                     <div class="news-quote">${item.n}</div>
-                    <div class="news-deltas">${deltas.join('')}</div>
+                    <div class="news-deltas">${del.join('')}</div>
                 `;
                 aList.appendChild(card);
             });
@@ -1379,15 +1553,14 @@
         });
     }
 
-    loadState();
-    renderApp();
-    setInterval(() => {
-        const msk = getMskTimeInfo();
-        const shiftTxt = document.getElementById('shift-text');
-        if (!state.ps) {
-            shiftTxt.textContent = `${msk.isNight ? 'Ночь' : 'Завал'} • ${msk.timeStr}`;
-        }
-    }, 30000);
+    function boot() {
+        loadState();
+        renderApp();
+    }
+
+    boot();
+    window.addEventListener('hashchange', boot);
+    setInterval(updateLiveClocks, 1000);
 </script>
 </body>
 </html>
